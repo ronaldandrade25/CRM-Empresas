@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciamento de Clientes • RA Sistemas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Abrir menu">
+          <i class='bx bx-menu'></i>
+        </button>
+
+        <div class="brand">
+          <div class="brand-logo-wrap">
+            <img id="brandLogo" src="assets/logo.png" alt="Logo da empresa" class="brand-logo" />
+          </div>
+          <div class="brand-text">
+            <h1 id="brandName">RA Sistemas</h1>
+            <p>Gerenciamento de Clientes</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="monitoramento">
+          <i class='bx bx-line-chart'></i>
+          <span>Monitoramento</span>
+        </button>
+
+        <button class="nav-btn" data-tab="clientes">
+          <i class='bx bx-user-plus'></i>
+          <span>Cadastro de Clientes</span>
+        </button>
+
+        <button class="nav-btn" data-tab="prospeccao">
+          <i class='bx bx-briefcase-alt-2'></i>
+          <span>Prospecção</span>
+        </button>
+
+        <button class="nav-btn" data-tab="contas">
+          <i class='bx bx-wallet-alt'></i>
+          <span>Contas a Pagar</span>
+        </button>
+
+        <button class="nav-btn" data-tab="pdv">
+          <i class='bx bx-store-alt'></i>
+          <span>PDV</span>
+        </button>
+
+        <button class="nav-btn" data-tab="produtos">
+          <i class='bx bx-package'></i>
+          <span>Cadastro de Produtos</span>
+        </button>
+
+
+        <button class="nav-btn" data-tab="relatorios">
+          <i class='bx bx-bar-chart-alt-2'></i>
+          <span>Relatórios</span>
+        </button>
+
+        <button class="nav-btn" data-tab="configuracoes">
+          <i class='bx bx-cog'></i>
+          <span>Configurações</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="company-mini-card">
+          <span class="dot-status"></span>
+          <div>
+            <strong>Sistema Online</strong>
+            <small>Firebase conectado</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- OVERLAY MOBILE -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+            <i class='bx bx-menu'></i>
+          </button>
+
+          <div>
+            <h2 id="pageTitle">Monitoramento</h2>
+            <p class="page-subtitle">Controle financeiro e operacional da sua empresa</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="header-company-box">
+            <img id="headerCompanyLogo" src="assets/logo.png" alt="Logo da empresa" />
+            <div>
+              <strong id="headerCompanyName">RA Sistemas</strong>
+              <span>Painel Administrativo</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================= -->
+      <!-- ABA MONITORAMENTO -->
+      <!-- ========================= -->
+      <section class="tab-section active" id="tab-monitoramento">
+        <div class="section-header">
+          <div>
+            <h3>Monitoramento Geral</h3>
+            <p>Visualize rapidamente a saúde financeira do negócio</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-gold">
+            <div class="kpi-icon"><i class='bx bx-trending-up'></i></div>
+            <div class="kpi-content">
+              <span>Contas a receber</span>
+              <strong id="kpiContasReceber">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-dark">
+            <div class="kpi-icon"><i class='bx bx-receipt'></i></div>
+            <div class="kpi-content">
+              <span>Contas a pagar</span>
+              <strong id="kpiContasPagar">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-danger">
+            <div class="kpi-icon"><i class='bx bx-error-circle'></i></div>
+            <div class="kpi-content">
+              <span>Contas em atraso</span>
+              <strong id="kpiContasAtrasadas">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-success">
+            <div class="kpi-icon"><i class='bx bx-badge-check'></i></div>
+            <div class="kpi-content">
+              <span>Contas pagas</span>
+              <strong id="kpiContasPagas">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-warning">
+            <div class="kpi-icon"><i class='bx bx-user-x'></i></div>
+            <div class="kpi-content">
+              <span>Clientes em atraso</span>
+              <strong id="kpiClientesAtraso">0</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-profit">
+            <div class="kpi-icon"><i class='bx bx-dollar-circle'></i></div>
+            <div class="kpi-content">
+              <span>Lucro total</span>
+              <strong id="kpiLucroTotal">R$ 0,00</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Clientes com pagamento próximo</h4>
+              <button class="ghost-btn" id="btnAtualizarPagamentos">
+                <i class='bx bx-refresh'></i>
+                Atualizar
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Telefone</th>
+                    <th>Vencimento</th>
+                    <th>Valor</th>
+                    <th>Status / Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="listaPagamentosProximos">
+                  <tr>
+                    <td colspan="5" class="empty-table">Nenhum cliente encontrado.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Resumo rápido</h4>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-item">
+                <span>Total de clientes cadastrados</span>
+                <strong id="resumoTotalClientes">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Total de leads na prospecção</span>
+                <strong id="resumoTotalLeads">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Total de contas cadastradas</span>
+                <strong id="resumoTotalContas">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Empresa cadastrada</span>
+                <strong id="resumoNomeEmpresa">RA Sistemas</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- ABA CLIENTES -->
+      <!-- ========================= -->
+      <section class="tab-section" id="tab-clientes">
+        <div class="section-header">
+          <div>
+            <h3>Cadastro de Clientes</h3>
+            <p>Cadastre clientes, acompanhe valores e veja o lucro automaticamente</p>
+          </div>
+        </div>
+
+        <div class="two-columns">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Novo Cliente</h4>
+            </div>
+
+            <form id="clienteForm" class="form-grid">
+              <input type="hidden" id="clienteId" />
+
+              <div class="form-group">
+                <label for="clienteNome">Nome do cliente *</label>
+                <input type="text" id="clienteNome" placeholder="Ex.: João da Silva" required />
+              </div>
+
+              <div class="form-group">
+                <label for="clienteTelefone">Telefone / WhatsApp *</label>
+                <input type="text" id="clienteTelefone" placeholder="Ex.: 81999999999" required />
+              </div>
+
+              <div class="form-group full">
+                <label for="clienteEndereco">Endereço</label>
+                <input type="text" id="clienteEndereco" placeholder="Ex.: Rua Exemplo, 123 - Centro" />
+              </div>
+
+              <div class="form-group">
+                <label for="clienteTipoSistema">Tipo de sistema *</label>
+                <input type="text" id="clienteTipoSistema" placeholder="Ex.: Sistema para vendas" required />
+              </div>
+
+              <div class="form-group">
+                <label for="clienteDataPagamento">Data de pagamento *</label>
+                <input type="date" id="clienteDataPagamento" required />
+              </div>
+
+              <div class="form-group">
+                <label for="clienteCusto">Custo (R$) *</label>
+                <input type="number" id="clienteCusto" min="0" step="0.01" placeholder="0.00" required />
+              </div>
+
+              <div class="form-group">
+                <label for="clienteValor">Valor do pagamento (R$) *</label>
+                <input type="number" id="clienteValor" min="0" step="0.01" placeholder="0.00" required />
+              </div>
+
+              <div class="form-group full">
+                <label for="clienteLucro">Lucro calculado</label>
+                <input type="text" id="clienteLucro" placeholder="R$ 0,00" readonly />
+              </div>
+
+              <div class="form-group full">
+                <label for="clienteLinkAgendamento">Link do agendamento</label>
+                <input type="url" id="clienteLinkAgendamento" placeholder="https://..." />
+              </div>
+
+              <div class="form-group full">
+                <label for="clienteLinkAdm">Link do ADM</label>
+                <input type="url" id="clienteLinkAdm" placeholder="https://..." />
+              </div>
+
+              <div class="form-group">
+                <label for="clienteEmail">E-mail</label>
+                <input type="email" id="clienteEmail" placeholder="cliente@email.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="clienteSenha">Senha</label>
+                <input type="text" id="clienteSenha" placeholder="Digite a senha do cliente" />
+              </div>
+
+              <div class="form-actions full">
+                <button type="submit" class="primary-btn" id="btnSalvarCliente">
+                  <i class='bx bx-save'></i>
+                  <span id="btnSalvarClienteTexto">Salvar cliente</span>
+                </button>
+
+                <button type="button" class="secondary-btn" id="btnLimparClienteForm">
+                  <i class='bx bx-eraser'></i>
+                  Limpar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header panel-between">
+              <h4>Clientes cadastrados</h4>
+
+              <div class="search-box">
+                <i class='bx bx-search'></i>
+                <input type="text" id="buscarCliente" placeholder="Buscar cliente..." />
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Tipo</th>
+                    <th>Pagamento</th>
+                    <th>Lucro</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="clientesTabelaBody">
+                  <tr>
+                    <td colspan="5" class="empty-table">Nenhum cliente cadastrado.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- ABA PROSPECÇÃO -->
+      <!-- ========================= -->
+      <section class="tab-section" id="tab-prospeccao">
+        <div class="section-header">
+          <div>
+            <h3>Prospecção</h3>
+            <p>Gerencie seus leads em estilo kanban</p>
+          </div>
+        </div>
+
+        <div class="kanban-toolbar">
+          <div class="kanban-count" id="totalLeadsKanban">0 prospecções</div>
+
+          <div class="kanban-actions">
+            <button class="secondary-btn" id="btnAbrirModalLead">
+              <i class='bx bx-user-plus'></i>
+              Nova Prospecção
+            </button>
+
+            <button class="ghost-btn" id="btnRecarregarLeads">
+              <i class='bx bx-refresh'></i>
+              Atualizar
+            </button>
+          </div>
+        </div>
+
+        <div class="kanban-board" id="kanbanBoard">
+          <div class="kanban-column" data-status="lead">
+            <div class="kanban-header kanban-lead">
+              <div class="kanban-header-left">
+                <h4>Lead</h4>
+              </div>
+              <div class="kanban-header-right">
+                <span id="count-lead">0</span>
+                <button class="kanban-add-btn" type="button" data-add-status="lead" title="Adicionar prospecção em Lead">
+                  <i class='bx bx-plus'></i>
+                </button>
+              </div>
+            </div>
+            <div class="kanban-list" id="coluna-lead"></div>
+          </div>
+
+          <div class="kanban-column" data-status="lead-frio">
+            <div class="kanban-header kanban-frio">
+              <div class="kanban-header-left">
+                <h4>Lead frio</h4>
+              </div>
+              <div class="kanban-header-right">
+                <span id="count-lead-frio">0</span>
+                <button class="kanban-add-btn" type="button" data-add-status="lead-frio" title="Adicionar prospecção em Lead frio">
+                  <i class='bx bx-plus'></i>
+                </button>
+              </div>
+            </div>
+            <div class="kanban-list" id="coluna-lead-frio"></div>
+          </div>
+
+          <div class="kanban-column" data-status="lead-quente">
+            <div class="kanban-header kanban-quente">
+              <div class="kanban-header-left">
+                <h4>Lead quente</h4>
+              </div>
+              <div class="kanban-header-right">
+                <span id="count-lead-quente">0</span>
+                <button class="kanban-add-btn" type="button" data-add-status="lead-quente" title="Adicionar prospecção em Lead quente">
+                  <i class='bx bx-plus'></i>
+                </button>
+              </div>
+            </div>
+            <div class="kanban-list" id="coluna-lead-quente"></div>
+          </div>
+
+          <div class="kanban-column" data-status="em-negociacao">
+            <div class="kanban-header kanban-negociacao">
+              <div class="kanban-header-left">
+                <h4>Em negociação</h4>
+              </div>
+              <div class="kanban-header-right">
+                <span id="count-em-negociacao">0</span>
+                <button class="kanban-add-btn" type="button" data-add-status="em-negociacao" title="Adicionar prospecção em Em negociação">
+                  <i class='bx bx-plus'></i>
+                </button>
+              </div>
+            </div>
+            <div class="kanban-list" id="coluna-em-negociacao"></div>
+          </div>
+
+          <div class="kanban-column" data-status="fechado">
+            <div class="kanban-header kanban-fechado">
+              <div class="kanban-header-left">
+                <h4>Fechado</h4>
+              </div>
+              <div class="kanban-header-right">
+                <span id="count-fechado">0</span>
+                <button class="kanban-add-btn" type="button" data-add-status="fechado" title="Adicionar prospecção em Fechado">
+                  <i class='bx bx-plus'></i>
+                </button>
+              </div>
+            </div>
+            <div class="kanban-list" id="coluna-fechado"></div>
+          </div>
+
+          <div class="kanban-column" data-status="nao-fechado">
+            <div class="kanban-header kanban-nao-fechado">
+              <div class="kanban-header-left">
+                <h4>Não fechado</h4>
+              </div>
+              <div class="kanban-header-right">
+                <span id="count-nao-fechado">0</span>
+                <button class="kanban-add-btn" type="button" data-add-status="nao-fechado" title="Adicionar prospecção em Não fechado">
+                  <i class='bx bx-plus'></i>
+                </button>
+              </div>
+            </div>
+            <div class="kanban-list" id="coluna-nao-fechado"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- ABA CONTAS -->
+      <!-- ========================= -->
+      <section class="tab-section" id="tab-contas">
+        <div class="section-header">
+          <div>
+            <h3>Contas a Pagar</h3>
+            <p>Cadastre despesas e acompanhe vencimentos</p>
+          </div>
+        </div>
+
+        <div class="contas-kpi-grid">
+          <article class="mini-kpi-card">
+            <span>Total a pagar</span>
+            <strong id="contasTotalPagar">R$ 0,00</strong>
+          </article>
+
+          <article class="mini-kpi-card">
+            <span>Contas pendentes</span>
+            <strong id="contasPendentes">R$ 0,00</strong>
+          </article>
+
+          <article class="mini-kpi-card">
+            <span>Contas atrasadas</span>
+            <strong id="contasAtrasadas">R$ 0,00</strong>
+          </article>
+
+          <article class="mini-kpi-card">
+            <span>Contas pagas</span>
+            <strong id="contasPagas">R$ 0,00</strong>
+          </article>
+        </div>
+
+        <div class="two-columns">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Cadastrar nova conta</h4>
+            </div>
+
+            <form id="contaForm" class="form-grid">
+              <div class="form-group">
+                <label for="contaNome">Nome / Fornecedor *</label>
+                <input type="text" id="contaNome" placeholder="Ex.: Energia, Internet, Aluguel..." required />
+              </div>
+
+              <div class="form-group full">
+                <label for="contaDescricao">Descrição</label>
+                <input type="text" id="contaDescricao" placeholder="Ex.: Conta de luz março/2026" />
+              </div>
+
+              <div class="form-group">
+                <label for="contaCategoria">Categoria</label>
+                <select id="contaCategoria">
+                  <option value="">Selecione</option>
+                  <option value="infraestrutura">Infraestrutura</option>
+                  <option value="internet">Internet</option>
+                  <option value="energia">Energia</option>
+                  <option value="aluguel">Aluguel</option>
+                  <option value="ferramentas">Ferramentas</option>
+                  <option value="marketing">Marketing</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contaValor">Valor total (R$) *</label>
+                <input type="number" id="contaValor" min="0" step="0.01" placeholder="0.00" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contaParcelas">Qtd. parcelas</label>
+                <input type="number" id="contaParcelas" min="1" step="1" value="1" />
+              </div>
+
+              <div class="form-group">
+                <label for="contaVencimento">1º vencimento *</label>
+                <input type="date" id="contaVencimento" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contaStatus">Status</label>
+                <select id="contaStatus">
+                  <option value="pendente">Pendente</option>
+                  <option value="paga">Paga</option>
+                  <option value="atrasada">Atrasada</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="contaFormaPagamento">Forma de pagamento</label>
+                <select id="contaFormaPagamento">
+                  <option value="">Selecione</option>
+                  <option value="pix">PIX</option>
+                  <option value="dinheiro">Dinheiro</option>
+                  <option value="cartao-credito">Cartão de Crédito</option>
+                  <option value="cartao-debito">Cartão de Débito</option>
+                  <option value="boleto">Boleto</option>
+                  <option value="transferencia">Transferência</option>
+                </select>
+              </div>
+
+              <div class="form-actions full">
+                <button type="submit" class="primary-btn" id="btnSalvarConta">
+                  <i class='bx bx-save'></i>
+                  <span id="btnSalvarContaTexto">Salvar conta</span>
+                </button>
+
+                <button type="button" class="secondary-btn" id="btnLimparContaForm">
+                  <i class='bx bx-eraser'></i>
+                  Limpar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header panel-between">
+              <h4>Lista de contas</h4>
+
+              <div class="search-box">
+                <i class='bx bx-search'></i>
+                <input type="text" id="buscarConta" placeholder="Buscar conta..." />
+              </div>
+            </div>
+
+            <div class="filter-tabs">
+              <button class="filter-btn active" data-filtro-conta="todas">Todas</button>
+              <button class="filter-btn" data-filtro-conta="pendente">Pendentes</button>
+              <button class="filter-btn" data-filtro-conta="atrasada">Atrasadas</button>
+              <button class="filter-btn" data-filtro-conta="paga">Pagas</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fornecedor</th>
+                    <th>Categoria</th>
+                    <th>Valor</th>
+                    <th>Parcelas</th>
+                    <th>Vencimento</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="contasTabelaBody">
+                  <tr>
+                    <td colspan="7" class="empty-table">Nenhuma conta cadastrada.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- ABA PDV -->
+      <!-- ========================= -->
+      <section class="tab-section" id="tab-pdv">
+        <div class="section-header">
+          <div>
+            <h3>PDV - Vendas do Mês</h3>
+            <p>Registre vendas de produtos e serviços, consulte itens e acompanhe o movimento inicial do mês</p>
+          </div>
+
+          <button class="primary-btn" id="btnNovaVendaPdv">
+            <i class='bx bx-plus-circle'></i>
+            Nova venda
+          </button>
+        </div>
+
+        <div class="contas-kpi-grid">
+          <article class="mini-kpi-card">
+            <span>Vendas do mês</span>
+            <strong id="pdvTotalMes">R$ 0,00</strong>
+          </article>
+
+          <article class="mini-kpi-card">
+            <span>Produtos vendidos</span>
+            <strong id="pdvQtdProdutos">0</strong>
+          </article>
+
+          <article class="mini-kpi-card">
+            <span>Serviços vendidos</span>
+            <strong id="pdvQtdServicos">0</strong>
+          </article>
+
+          <article class="mini-kpi-card">
+            <span>Ticket médio</span>
+            <strong id="pdvTicketMedio">R$ 0,00</strong>
+          </article>
+        </div>
+
+        <div class="pdv-layout">
+          <div class="panel-card pdv-sale-panel">
+            <div class="panel-card-header panel-between">
+              <div>
+                <h4>Venda rápida</h4>
+                <p class="panel-small-text">Pesquise por código, nome ou selecione um serviço</p>
+              </div>
+
+              <div class="pdv-mode-tabs">
+                <button type="button" class="filter-btn active" data-pdv-tipo="produto">Produto</button>
+                <button type="button" class="filter-btn" data-pdv-tipo="servico">Serviço</button>
+              </div>
+            </div>
+
+            <div class="pdv-search-grid">
+              <div class="form-group">
+                <label for="pdvBuscarCodigo">Pesquisar por código</label>
+                <input type="text" id="pdvBuscarCodigo" placeholder="Ex.: 000113" />
+              </div>
+
+              <div class="form-group">
+                <label for="pdvBuscarNome">Pesquisar por nome</label>
+                <input type="text" id="pdvBuscarNome" placeholder="Ex.: Bolsa, corte, manutenção..." />
+              </div>
+
+              <div class="form-group">
+                <label for="pdvSelecionarServico">Venda por serviço</label>
+                <select id="pdvSelecionarServico">
+                  <option value="">Selecione um serviço</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pdv-products-area">
+              <div class="pdv-products-header">
+                <strong>Itens encontrados</strong>
+                <span id="pdvItensEncontrados">0 itens</span>
+              </div>
+
+              <div class="pdv-products-grid" id="pdvProdutosGrid">
+                <div class="empty-card">
+                  <i class='bx bx-search-alt'></i>
+                  <p>Pesquise um produto ou serviço para iniciar a venda.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdv-cart">
+              <div class="pdv-cart-header">
+                <h4>Carrinho da venda</h4>
+                <button type="button" class="ghost-btn" id="btnLimparCarrinhoPdv">
+                  <i class='bx bx-trash'></i>
+                  Limpar
+                </button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Tipo</th>
+                      <th>Qtd.</th>
+                      <th>Valor</th>
+                      <th>Total</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdvCarrinhoBody">
+                    <tr>
+                      <td colspan="6" class="empty-table">Nenhum item adicionado.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pdv-checkout">
+                <div class="form-group">
+                  <label for="pdvClienteVenda">Cliente</label>
+                  <input type="text" id="pdvClienteVenda" placeholder="Nome do cliente" />
+                </div>
+
+                <div class="form-group">
+                  <label for="pdvVendedorVenda">Vendedor / Responsável</label>
+                  <input type="text" id="pdvVendedorVenda" placeholder="Ex.: Ronald" />
+                </div>
+
+                <div class="form-group">
+                  <label for="pdvFormaPagamento">Forma de pagamento</label>
+                  <select id="pdvFormaPagamento">
+                    <option value="">Selecione</option>
+                    <option value="pix">PIX</option>
+                    <option value="dinheiro">Dinheiro</option>
+                    <option value="cartao-credito">Cartão de Crédito</option>
+                    <option value="cartao-debito">Cartão de Débito</option>
+                    <option value="boleto">Boleto</option>
+                    <option value="transferencia">Transferência</option>
+                    <option value="outro">Outro</option>
+                  </select>
+                </div>
+
+                <div class="pdv-total-box">
+                  <span>Total da venda</span>
+                  <strong id="pdvTotalVenda">R$ 0,00</strong>
+                </div>
+
+                <button type="button" class="primary-btn" id="btnFinalizarVendaPdv">
+                  <i class='bx bx-check-circle'></i>
+                  Finalizar venda
+                </button>
+              </div>
+            </div>
+          </div>
+
+        <div class="panel-card">
+          <div class="panel-card-header panel-between">
+            <h4>Histórico de vendas do mês</h4>
+
+            <div class="pdv-history-filters">
+              <input type="month" id="pdvFiltroMes" />
+              <select id="pdvFiltroTipoVenda">
+                <option value="todas">Todas</option>
+                <option value="produto">Produtos</option>
+                <option value="servico">Serviços</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Cliente</th>
+                  <th>Responsável</th>
+                  <th>Itens</th>
+                  <th>Pagamento</th>
+                  <th>Total</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="pdvVendasMesBody">
+                <tr>
+                  <td colspan="7" class="empty-table">Nenhuma venda registrada neste mês.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+      </section>
+
+
+
+      <!-- ========================= -->
+      <!-- ABA CADASTRO DE PRODUTOS -->
+      <!-- ========================= -->
+      <section class="tab-section" id="tab-produtos">
+        <div class="section-header">
+          <div>
+            <h3>Cadastro de Produtos e Serviços</h3>
+            <p>Cadastre, edite e organize os produtos e serviços que serão vendidos no PDV</p>
+          </div>
+        </div>
+
+        <div class="pdv-cadastro-layout">
+          <div class="panel-card pdv-register-panel">
+            <div class="panel-card-header">
+              <h4>Cadastro de produtos e serviços</h4>
+            </div>
+
+            <form id="pdvCadastroItemForm" class="form-grid">
+              <input type="hidden" id="pdvItemId" />
+
+              <div class="form-group">
+                <label for="pdvItemTipo">Tipo *</label>
+                <select id="pdvItemTipo" required>
+                  <option value="produto">Produto</option>
+                  <option value="servico">Serviço</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pdvItemCodigo">Código</label>
+                <input type="text" id="pdvItemCodigo" placeholder="Ex.: 000113" />
+              </div>
+
+              <div class="form-group full">
+                <label for="pdvItemNome">Nome *</label>
+                <input type="text" id="pdvItemNome" placeholder="Ex.: Black Quilted Bag ou Corte masculino" required />
+              </div>
+
+              <div class="form-group">
+                <label for="pdvItemCategoria">Categoria</label>
+                <input type="text" id="pdvItemCategoria" placeholder="Ex.: Produto, Serviço, Pacote..." />
+              </div>
+
+              <div class="form-group">
+                <label for="pdvItemPreco">Preço de venda (R$) *</label>
+                <input type="number" id="pdvItemPreco" min="0" step="0.01" placeholder="0.00" required />
+              </div>
+
+              <div class="form-group">
+                <label for="pdvItemCusto">Custo (R$)</label>
+                <input type="number" id="pdvItemCusto" min="0" step="0.01" placeholder="0.00" />
+              </div>
+
+              <div class="form-group">
+                <label for="pdvItemEstoque">Estoque</label>
+                <input type="number" id="pdvItemEstoque" min="0" step="1" placeholder="0" />
+              </div>
+
+              <div class="form-group full">
+                <label for="pdvItemDescricao">Descrição</label>
+                <textarea id="pdvItemDescricao" rows="4" placeholder="Detalhes do produto ou serviço..."></textarea>
+              </div>
+
+              <div class="form-actions full">
+                <button type="submit" class="primary-btn" id="btnSalvarItemPdv">
+                  <i class='bx bx-save'></i>
+                  <span id="btnSalvarItemPdvTexto">Salvar item</span>
+                </button>
+
+                <button type="button" class="secondary-btn" id="btnLimparItemPdv">
+                  <i class='bx bx-eraser'></i>
+                  Limpar
+                </button>
+              </div>
+            </form>
+
+            <div class="pdv-lista-cadastro">
+              <div class="panel-card-header panel-between">
+                <h4>Produtos e serviços cadastrados</h4>
+
+                <div class="search-box">
+                  <i class='bx bx-search'></i>
+                  <input type="text" id="pdvBuscarCadastro" placeholder="Buscar item..." />
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Código</th>
+                      <th>Nome</th>
+                      <th>Tipo</th>
+                      <th>Preço</th>
+                      <th>Estoque</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdvItensCadastroBody">
+                    <tr>
+                      <td colspan="6" class="empty-table">Nenhum produto ou serviço cadastrado.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================= -->
+      <!-- ABA RELATÓRIOS -->
+      <!-- ========================= -->
+      <section class="tab-section" id="tab-relatorios">
+        <div class="section-header">
+          <div>
+            <h3>Relatórios e Gestão</h3>
+            <p>Filtre clientes, vendas, despesas, crescimento e resultado geral da empresa</p>
+          </div>
+
+          <button class="primary-btn" id="btnAtualizarRelatorios">
+            <i class='bx bx-refresh'></i>
+            Atualizar relatório
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-header panel-between">
+            <div>
+              <h4>Filtros do relatório</h4>
+              <p class="panel-small-text">Escolha o período para analisar a gestão completa</p>
+            </div>
+          </div>
+
+          <div class="pdv-history-filters relatorios-filtros">
+            <div class="form-group">
+              <label for="relatorioDataInicio">Data inicial</label>
+              <input type="date" id="relatorioDataInicio" />
+            </div>
+
+            <div class="form-group">
+              <label for="relatorioDataFim">Data final</label>
+              <input type="date" id="relatorioDataFim" />
+            </div>
+
+            <div class="form-group">
+              <label for="relatorioFiltroTipo">Tipo de análise</label>
+              <select id="relatorioFiltroTipo">
+                <option value="geral">Geral</option>
+                <option value="clientes">Clientes</option>
+                <option value="vendas">Vendas</option>
+                <option value="despesas">Despesas</option>
+                <option value="lucro">Lucro</option>
+              </select>
+            </div>
+
+            <button type="button" class="primary-btn" id="btnFiltrarRelatorio">
+              <i class='bx bx-filter-alt'></i>
+              Filtrar
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid relatorios-kpi-grid">
+          <article class="kpi-card kpi-success">
+            <div class="kpi-icon"><i class='bx bx-user'></i></div>
+            <div class="kpi-content">
+              <span>Clientes no mês</span>
+              <strong id="relClientesMes">0</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-profit">
+            <div class="kpi-icon"><i class='bx bx-dollar-circle'></i></div>
+            <div class="kpi-content">
+              <span>Total de vendas</span>
+              <strong id="relVendasMes">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-dark">
+            <div class="kpi-icon"><i class='bx bx-receipt'></i></div>
+            <div class="kpi-content">
+              <span>Total de despesas</span>
+              <strong id="relDespesasMes">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-gold">
+            <div class="kpi-icon"><i class='bx bx-wallet'></i></div>
+            <div class="kpi-content">
+              <span>Resultado líquido</span>
+              <strong id="relResultadoLiquido">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-warning">
+            <div class="kpi-icon"><i class='bx bx-trending-up'></i></div>
+            <div class="kpi-content">
+              <span>Crescimento mensal</span>
+              <strong id="relCrescimentoMes">0%</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-danger">
+            <div class="kpi-icon"><i class='bx bx-error-circle'></i></div>
+            <div class="kpi-content">
+              <span>Contas em aberto</span>
+              <strong id="relContasAbertas">R$ 0,00</strong>
+            </div>
+          </article>
+        </div>
+
+        <!-- ========================= -->
+        <!-- RELATÓRIO PRO - DASHBOARD SAAS -->
+        <!-- ========================= -->
+        <div class="saas-alert-card" id="alertaFaturamentoSaas">
+          <div class="saas-alert-icon" id="alertaFaturamentoIcone">
+            <i class='bx bx-pulse'></i>
+          </div>
+
+          <div class="saas-alert-content">
+            <span>Análise automática</span>
+            <strong id="alertaFaturamentoTitulo">Acompanhando o faturamento do período</strong>
+            <p id="alertaFaturamentoDescricao">
+              Assim que houver dados suficientes, o sistema compara o desempenho atual com o mês anterior.
+            </p>
+          </div>
+
+          <div class="saas-alert-value">
+            <span>Variação</span>
+            <strong id="alertaFaturamentoVariacao">0%</strong>
+          </div>
+        </div>
+
+        <div class="kpi-grid relatorios-pro-kpi-grid">
+          <article class="kpi-card kpi-profit">
+            <div class="kpi-icon"><i class='bx bx-line-chart'></i></div>
+            <div class="kpi-content">
+              <span>Receita recorrente</span>
+              <strong id="relReceitaRecorrente">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-success">
+            <div class="kpi-icon"><i class='bx bx-cart'></i></div>
+            <div class="kpi-content">
+              <span>Ticket médio geral</span>
+              <strong id="relTicketMedioGeral">R$ 0,00</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-gold">
+            <div class="kpi-icon"><i class='bx bx-trophy'></i></div>
+            <div class="kpi-content">
+              <span>Cliente destaque</span>
+              <strong id="relClienteDestaque">-</strong>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-warning">
+            <div class="kpi-icon"><i class='bx bx-target-lock'></i></div>
+            <div class="kpi-content">
+              <span>Meta do mês</span>
+              <strong id="relMetaMensal">R$ 0,00</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid relatorios-dashboard-grid relatorios-pro-dashboard">
+          <div class="panel-card">
+            <div class="panel-card-header panel-between">
+              <div>
+                <h4>Clientes x Vendas x Lucro</h4>
+                <p class="panel-small-text">Compare o crescimento operacional e financeiro mês a mês</p>
+              </div>
+            </div>
+
+            <div class="chart-box chart-box-lg">
+              <canvas id="graficoClientesVendasLucro" height="150"></canvas>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header panel-between">
+              <div>
+                <h4>Ranking de clientes</h4>
+                <p class="panel-small-text">Clientes que mais geraram receita no período</p>
+              </div>
+            </div>
+
+            <div class="ranking-list" id="rankingClientes">
+              <div class="empty-table">Nenhum cliente encontrado para montar o ranking.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid relatorios-dashboard-grid relatorios-pro-dashboard">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Funil comercial</h4>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-item">
+                <span>Leads em aberto</span>
+                <strong id="relLeadsAbertos">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Leads quentes</span>
+                <strong id="relLeadsQuentes">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Negociações ativas</span>
+                <strong id="relNegociacoesAtivas">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Taxa de conversão</span>
+                <strong id="relTaxaConversao">0%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Saúde financeira</h4>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-item">
+                <span>Margem estimada</span>
+                <strong id="relMargemEstimada">0%</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Receita média por cliente</span>
+                <strong id="relReceitaMediaCliente">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Despesa média</span>
+                <strong id="relDespesaMedia">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Status da gestão</span>
+                <strong id="relStatusGestao">Em análise</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid relatorios-dashboard-grid">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Crescimento mês a mês</h4>
+            </div>
+            <div class="chart-box">
+              <canvas id="graficoCrescimentoMensal" height="130"></canvas>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Vendas por tipo</h4>
+            </div>
+            <div class="chart-box">
+              <canvas id="graficoVendasPorTipo" height="130"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid relatorios-dashboard-grid">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Resumo financeiro</h4>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-item">
+                <span>Receita com clientes</span>
+                <strong id="relReceitaClientes">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Receita do PDV</span>
+                <strong id="relReceitaPdv">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Despesas pagas</span>
+                <strong id="relDespesasPagas">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Despesas pendentes</span>
+                <strong id="relDespesasPendentes">R$ 0,00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Resumo operacional</h4>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-item">
+                <span>Total de clientes cadastrados</span>
+                <strong id="relTotalClientes">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Total de leads ativos</span>
+                <strong id="relTotalLeadsAtivos">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Produtos cadastrados</span>
+                <strong id="relProdutosCadastrados">0</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Serviços cadastrados</span>
+                <strong id="relServicosCadastrados">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card relatorio-detalhado-card">
+          <div class="panel-card-header panel-between">
+            <div>
+              <h4>Relatório detalhado</h4>
+              <p class="panel-small-text">Clientes, vendas, despesas e movimentações do período</p>
+            </div>
+
+            <div class="search-box">
+              <i class='bx bx-search'></i>
+              <input type="text" id="buscarRelatorio" placeholder="Buscar no relatório..." />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Origem</th>
+                  <th>Descrição</th>
+                  <th>Categoria</th>
+                  <th>Status</th>
+                  <th>Valor</th>
+                </tr>
+              </thead>
+              <tbody id="relatorioTabelaBody">
+                <tr>
+                  <td colspan="6" class="empty-table">Nenhum dado encontrado para o período selecionado.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- ABA CONFIGURAÇÕES -->
+      <!-- ========================= -->
+      <section class="tab-section" id="tab-configuracoes">
+        <div class="section-header">
+          <div>
+            <h3>Configurações</h3>
+            <p>Personalize os dados da sua empresa e as mensagens automáticas</p>
+          </div>
+        </div>
+
+        <div class="two-columns config-layout">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Dados da empresa</h4>
+            </div>
+
+            <form id="configForm" class="form-grid">
+              <div class="form-group full">
+                <label for="configNomeEmpresa">Nome da empresa *</label>
+                <input type="text" id="configNomeEmpresa" placeholder="Ex.: RA Sistemas" required />
+              </div>
+
+              <div class="form-group full">
+                <label for="configLogoEmpresa">URL da logo da empresa</label>
+               <input type="file" id="configLogoEmpresaArquivo" accept="image/*" />
+                <input type="hidden" id="configLogoEmpresa" />
+              </div>
+
+              <div class="form-group">
+                <label for="configTelefoneEmpresa">Telefone para contato</label>
+                <input type="text" id="configTelefoneEmpresa" placeholder="Ex.: 81999999999" />
+              </div>
+
+              <div class="form-group">
+                <label for="configPixEmpresa">Chave PIX</label>
+                <input type="text" id="configPixEmpresa" placeholder="Ex.: email@empresa.com" />
+              </div>
+
+              <div class="form-group full">
+                <label for="configMensagemLembrete">Mensagem padrão de lembrete</label>
+                <textarea id="configMensagemLembrete" rows="6" placeholder="Digite a mensagem padrão..."></textarea>
+              </div>
+
+              <div class="form-actions full">
+                <button type="submit" class="primary-btn">
+                  <i class='bx bx-save'></i>
+                  Salvar configurações
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h4>Pré-visualização</h4>
+            </div>
+
+            <div class="preview-card">
+              <div class="preview-brand">
+                <img id="previewLogo" src="assets/logo.png" alt="Logo preview" />
+                <div>
+                  <strong id="previewNomeEmpresa">RA Sistemas</strong>
+                  <span id="previewTelefoneEmpresa">(00) 00000-0000</span>
+                </div>
+              </div>
+
+              <div class="message-preview">
+                <h5>Mensagem de cobrança / lembrete</h5>
+                <p id="previewMensagem">
+                  Olá, tudo bem? 😊 Passando aqui para te lembrar com carinho sobre o pagamento do seu sistema. Quando puder, me chama por aqui. Caso prefira, também posso te enviar a chave PIX 💛
+                </p>
+              </div>
+
+              <div class="pix-preview">
+                <span>PIX cadastrado</span>
+                <strong id="previewPix">Não informado</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL LEAD -->
+  <div class="modal-backdrop hidden" id="modalLeadBackdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="leadModalTitle">Nova Prospecção</h3>
+          <p id="leadModalSubtitle" style="color:#b9b9b9; font-size: 0.9rem; margin-top: 4px;">
+            Cadastre e acompanhe cada oportunidade comercial
+          </p>
+        </div>
+
+        <button class="modal-close" id="btnFecharModalLead">
+          <i class='bx bx-x'></i>
+        </button>
+      </div>
+
+      <form id="leadForm" class="form-grid">
+        <input type="hidden" id="leadId" />
+        <input type="hidden" id="leadStatusOrigem" />
+
+        <div class="form-group">
+          <label for="leadNome">Nome / Empresa *</label>
+          <input type="text" id="leadNome" placeholder="Ex.: Maria Beauty" required />
+        </div>
+
+        <div class="form-group">
+          <label for="leadTelefone">Telefone *</label>
+          <input type="text" id="leadTelefone" placeholder="Ex.: 81999999999" required />
+        </div>
+
+        <div class="form-group">
+          <label for="leadData">Data</label>
+          <input type="datetime-local" id="leadData" />
+        </div>
+
+        <div class="form-group">
+          <label for="leadStatus">Etapa inicial</label>
+          <select id="leadStatus">
+            <option value="lead">Lead</option>
+            <option value="lead-frio">Lead frio</option>
+            <option value="lead-quente">Lead quente</option>
+            <option value="em-negociacao">Em negociação</option>
+            <option value="fechado">Fechado</option>
+            <option value="nao-fechado">Não fechado</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label for="leadObservacoes">Observações principais</label>
+          <textarea id="leadObservacoes" rows="4" placeholder="Escreva algo sobre esse lead..."></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label for="leadComentariosExtras">Comentários adicionais</label>
+          <textarea id="leadComentariosExtras" rows="4" placeholder="Adicione mais detalhes, objeções, informações do contato, próximos passos..."></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label for="leadHistoricoContato">Histórico / andamento</label>
+          <textarea id="leadHistoricoContato" rows="4" placeholder="Ex.: Primeiro contato feito, pediu retorno na sexta, demonstrou interesse no plano premium..."></textarea>
+        </div>
+
+        <div class="form-actions full">
+          <button type="submit" class="primary-btn" id="btnSalvarLead">
+            <i class='bx bx-save'></i>
+            <span id="btnSalvarLeadTexto">Salvar prospecção</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DETALHES CLIENTE -->
+  <div class="modal-backdrop hidden" id="modalClienteDetalhesBackdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="clienteDetalhesTitulo">Detalhes do Cliente</h3>
+          <p id="clienteDetalhesSubtitulo" style="color:#b9b9b9; font-size: 0.9rem; margin-top: 4px;">
+            Visualize, copie e acesse rapidamente as informações cadastradas
+          </p>
+        </div>
+
+        <button class="modal-close" id="btnFecharModalClienteDetalhes">
+          <i class='bx bx-x'></i>
+        </button>
+      </div>
+
+      <div class="form-grid" id="clienteDetalhesGrid">
+        <div class="form-group">
+          <label>Nome do cliente</label>
+          <input type="text" id="detClienteNome" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Telefone / WhatsApp</label>
+          <input type="text" id="detClienteTelefone" readonly />
+        </div>
+
+        <div class="form-group full">
+          <label>Endereço</label>
+          <input type="text" id="detClienteEndereco" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de sistema</label>
+          <input type="text" id="detClienteTipoSistema" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Data de pagamento</label>
+          <input type="text" id="detClienteDataPagamento" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Custo (R$)</label>
+          <input type="text" id="detClienteCusto" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Valor do pagamento (R$)</label>
+          <input type="text" id="detClienteValor" readonly />
+        </div>
+
+        <div class="form-group full">
+          <label>Lucro calculado</label>
+          <input type="text" id="detClienteLucro" readonly />
+        </div>
+
+        <div class="form-group full">
+          <label>Link do agendamento</label>
+          <div class="table-actions">
+            <input type="text" id="detClienteLinkAgendamento" readonly />
+            <button type="button" class="icon-action-btn" id="btnAbrirLinkAgendamento" title="Abrir link do agendamento">
+              <i class='bx bx-link-external'></i>
+            </button>
+            <button type="button" class="icon-action-btn" id="btnCopiarLinkAgendamento" title="Copiar link do agendamento">
+              <i class='bx bx-copy'></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label>Link do ADM</label>
+          <div class="table-actions">
+            <input type="text" id="detClienteLinkAdm" readonly />
+            <button type="button" class="icon-action-btn" id="btnAbrirLinkAdm" title="Abrir link do ADM">
+              <i class='bx bx-link-external'></i>
+            </button>
+            <button type="button" class="icon-action-btn" id="btnCopiarLinkAdm" title="Copiar link do ADM">
+              <i class='bx bx-copy'></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>E-mail</label>
+          <div class="table-actions">
+            <input type="text" id="detClienteEmail" readonly />
+            <button type="button" class="icon-action-btn" id="btnCopiarEmailCliente" title="Copiar e-mail">
+              <i class='bx bx-copy'></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Senha</label>
+          <div class="table-actions">
+            <input type="text" id="detClienteSenha" readonly />
+            <button type="button" class="icon-action-btn" id="btnCopiarSenhaCliente" title="Copiar senha">
+              <i class='bx bx-copy'></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- FIREBASE + SCRIPTS -->
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/monitoramento.js"></script>
+  <script type="module" src="js/clientes.js"></script>
+  <script type="module" src="js/prospeccao.js"></script>
+  <script type="module" src="js/contas.js"></script>
+  <script type="module" src="js/pdv.js"></script>
+  <script type="module" src="js/relatorios.js"></script>
+  <script type="module" src="js/configuracoes.js"></script>
+  <script type="module" src="js/produtos.js"></script>
+</body>
+</html>
